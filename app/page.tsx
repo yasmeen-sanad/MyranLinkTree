@@ -1,4 +1,4 @@
-import { ArrowUpRight, Camera, Crown, Heart, ShoppingBag, Sparkles, Star } from 'lucide-react'
+import { ArrowUpRight, Camera, Crown, Heart, MapPin, ShoppingBag, Sparkles, Star } from 'lucide-react'
 
 const links = [
  
@@ -22,6 +22,18 @@ const links = [
     href: 'https://ciderhere.com/MyrnaCiderPicks',
     icon: ShoppingBag,
     featured: true,},
+  {
+    label: 'Malacca Lot 78 🇲🇾',
+    detail: 'A stay in Malacca',
+    href: 'https://my.trip.com/hotels/malacca-hotel-detail-132908420/lot-78/',
+    icon: MapPin,
+    tone: 'malacca',
+  },
+
+
+
+
+    
 ]
 
 export default function Page() {
@@ -45,8 +57,8 @@ export default function Page() {
           <section className="lineup" aria-label="Princess Cider links">
             <h2><Heart aria-hidden="true" /> My links <Heart aria-hidden="true" /></h2>
             <div className="ticket-list">
-              {links.map(({ label, detail, href, icon: Icon, featured }) => (
-                <a className={`ticket ${featured ? 'featured' : ''}`} href={href} key={label} target="_blank" rel="noreferrer">
+              {links.map(({ label, detail, href, icon: Icon, featured, tone }) => (
+                <a className={`ticket ${featured ? 'featured' : ''} ${tone ?? ''}`} href={href} key={label} target="_blank" rel="noreferrer">
                   <Icon className="ticket-icon" aria-hidden="true" />
                   <span className="ticket-text"><strong>{label}</strong><small>{detail}</small></span>
                   <span className="stub"><ArrowUpRight aria-hidden="true" /></span>
